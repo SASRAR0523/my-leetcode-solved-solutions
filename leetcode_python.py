@@ -580,7 +580,7 @@ class Solution:
         n = len(grid[0])
         ans = 0
 
-        for i in range(m):
+    for i in range(m):
             for j in range(n):
                 if grid[i][j] == 1:
                     row_count = sum(grid[i])
@@ -617,3 +617,17 @@ class Solution:
             nums[n-2] - nums[1],
             nums[n-3] - nums[0]
         )
+# Find the maximum number of elements that can be selected to form a consecutive sequence by increasing each element by at most 1.
+
+class Solution:
+    def maxSelectedElements(self, nums: list[int]) -> int:
+        nums.sort()
+        dp = {}
+        max_len = 0
+
+        for num in nums:
+            dp[num + 1] = dp.get(num, 0) + 1
+            dp[num] = dp.get(num - 1, 0) + 1
+            max_len = max(max_len, dp[num], dp[num + 1])
+
+        return max_len
