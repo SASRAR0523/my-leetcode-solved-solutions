@@ -650,3 +650,41 @@ class Solution:
                 return i
 
         return -1
+
+# You are given a 0-indexed 2D integer array pairs where pairs[i] = [starti, endi]. An arrangement of pairs is valid 
+# if for every index i where 1 <= i < pairs.length, we have endi-1 == starti. Return any valid arrangement of pairs.
+
+class Solution:
+    def validArrangement(self, pairs):
+        from collections import defaultdict
+
+        graph = defaultdict(list)
+        degree = defaultdict(int)
+
+        for u, v in pairs:
+            graph[u].append(v)
+            degree[u] += 1
+            degree[v] -= 1
+
+        start = pairs[0][0]
+
+        for node in degree:
+            if degree[node] == 1:
+                start = node
+                break
+
+        ans = []
+
+        def dfs(node):
+            while graph[node]:
+                dfs(graph[node].pop())
+            ans.append(node)
+
+        dfs(start)
+
+        ans.reverse()
+
+        return [[ans[i], ans[i + 1]] for i in range(len(ans) - 1)]
+
+
+
