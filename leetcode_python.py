@@ -686,5 +686,19 @@ class Solution:
 
         return [[ans[i], ans[i + 1]] for i in range(len(ans) - 1)]
 
+# You are given a 0-indexed array nums that consists of n distinct positive integers. Apply m operations to this array,
+# where in the ith operation you replace the number operations[i][0] with operations[i][1]. 
+
+class Solution:
+    def arrayChange(self, nums: List[int], operations: List[List[int]]) -> List[int]:
+        pos = {num: i for i, num in enumerate(nums)}
+
+        for a, b in operations:
+            i = pos.pop(a)
+            nums[i] = b
+            pos[b] = i
+
+        return nums
+
 
 
