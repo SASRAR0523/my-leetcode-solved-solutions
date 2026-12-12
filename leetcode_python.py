@@ -700,5 +700,10 @@ class Solution:
 
         return nums
 
+# You are given an integer array nums.You must replace exactly one element in the array with any integer value in the range [-105, 105] (inclusive).
+# After performing this single replacement, determine the maximum possible product of any three elements at distinct indices from the modified array.Return an integer denoting the maximum product achievable.
 
-
+class Solution:
+    def maxProduct(self, nums):
+        nums.sort(key=abs, reverse=True)
+        return 100000 * abs(nums[0]) * abs(nums[1])
